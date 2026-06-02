@@ -30,7 +30,7 @@ class LogFile(ILogFile):
     def file_path(self) -> str:
         return self._file_path
 
-    def close(self) -> None:
+    async def close(self) -> None:
         self._running = False
 
     async def get_line(self) -> AsyncIterator[str]:
