@@ -1,3 +1,4 @@
+import logging
 from typing import cast
 
 from aiogram_i18n import I18nContext, I18nMiddleware
@@ -16,6 +17,8 @@ async def auth_log_launcher(
     i18n_middleware: I18nMiddleware,
     logfile: LogFile,
 ) -> None:
+    logger = logging.getLogger(__name__)
+
     def build_i18n(ctx: I18nContext) -> AuthI18nContext:
         return cast(AuthI18nContext, ctx)
 
@@ -30,6 +33,6 @@ async def auth_log_launcher(
     ssh_log_route = Route[SSHLogRecordDTO](SSHLogRecordDTO)
     ssh_log_route.add_case(event_case)
 
-    dispatcher = Dispatcher(logfile)
+    dispatcher = Dispatcher(logfile, logger=logger)
     dispatcher.add_route(ssh_log_route)
     await dispatcher.run()

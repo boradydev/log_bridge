@@ -108,20 +108,28 @@ sudo nano /etc/systemd/system/log-bridge.service
 ```text
 [Unit]
 Description=Log Bridge Telegram Bot
-After=network.target
+After=network-online.target
+Wants=network-online.target
 
 [Service]
+Type=simple
+
 User=bestuser
 Group=bestuser
+
 WorkingDirectory=/home/bestuser/log_bridge
 EnvironmentFile=/home/bestuser/log_bridge/.env
+
 ExecStart=/home/bestuser/log_bridge/.venv/bin/python -m src.main
 
-StandardOutput=append:/home/bestuser/log_bridge/bot_output.log
-StandardError=inherit
+KillSignal=SIGTERM
+TimeoutStopSec=30
 
 Restart=always
-RestartSec=5
+RestartSec=15
+
+StandardOutput=journal
+StandardError=journal
 
 [Install]
 WantedBy=multi-user.target
